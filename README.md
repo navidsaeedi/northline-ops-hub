@@ -22,24 +22,14 @@
 ## Quick start
 
 ```bash
-# 1. Start Postgres
-docker compose up -d
 
-# 2. Python env
+docker compose up -d
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-
-# 3. Configure DB (defaults match docker-compose)
 cp .env.example .env
-
-# 4. Initialize schema + run ETL from source exports
 python etl/run_pipeline.py --init
-
-# 5. Dashboard (reads warehouse directly)
 streamlit run dashboard/app.py
-
-# 6. Optional API
 uvicorn api.main:app --reload --port 8000
 ```
 
