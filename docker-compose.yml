@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: northline-postgres
+    environment:
+      POSTGRES_USER: northline
+      POSTGRES_PASSWORD: northline
+      POSTGRES_DB: northline_ops
+    ports:
+      - "5432:5432"
+    volumes:
+      - northline_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U northline -d northline_ops"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  northline_pgdata:
